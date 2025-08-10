@@ -1,12 +1,14 @@
 {
-    "validLogin": {
-        "username": "standard_user",
-        "password": "secret_sauce"
-    },
-    "invalidUsername": {
-        "username": "invalid_user"
-    },
-    "invalidPassword": {
-        "password": "wrong_password"
+    "LoginPageData": {
+        "validLogin": {
+            "username": "standard_user",
+            "password": "secret_sauce"
+        },
+        "invalidUsername": {
+            "username": "invalid_user"
+        },
+        "invalidPassword": {
+            "password": "wrong_password"
+        }
     }
 }

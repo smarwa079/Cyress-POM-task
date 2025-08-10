@@ -1,8 +1,8 @@
 /// <reference types="cypress"/>
 
-import LoginPageActions from '../../pages/actions/LoginPageActions.js';
+import LoginPage from '../../pages/LoginPage.js';
 
-const loginActions = new LoginPageActions();
+const loginPage = new LoginPage();
 
 let validloginData,
     invalidUsernameData,
@@ -16,14 +16,14 @@ describe('Validate Login Functionality', () => {
 
     before(() => {
         cy.fixture('LoginData').then((data) => {
-            validloginData = data.validLogin;
-            invalidUsernameData = data.invalidUsername;
-            invalidPasswordData = data.invalidPassword;
+            validloginData = data.LoginPageData.validLogin;
+            invalidUsernameData = data.LoginPageData.invalidUsername;
+            invalidPasswordData = data.LoginPageData.invalidPassword;
         });
     })
 
     it('Login with valid creditentials', () => {
-        loginActions
+        loginPage
             .enterUsername(validloginData.username)
             .enterPassword(validloginData.password)
             .clickOnLoginButton();
@@ -32,7 +32,7 @@ describe('Validate Login Functionality', () => {
     });
 
     it('Login with invalid username', () => {
-        loginActions
+        loginPage
             .enterUsername(invalidUsernameData.username)
             .enterPassword(validloginData.password)
             .clickOnLoginButton()
@@ -40,7 +40,7 @@ describe('Validate Login Functionality', () => {
     });
 
     it('Login with invalid password', () => {
-        loginActions
+        loginPage
             .enterUsername(validloginData.username)
             .enterPassword(invalidPasswordData.password)
             .clickOnLoginButton()
@@ -48,21 +48,21 @@ describe('Validate Login Functionality', () => {
     });
 
     it('Login with empty username', () => {
-        loginActions
+        loginPage
             .enterPassword(validloginData.password)
             .clickOnLoginButton()
             .verifyErrorMessage('Username is required');
     });
 
     it('Login with empty password', () => {
-        loginActions
+        loginPage
             .enterUsername(validloginData.username)
             .clickOnLoginButton()
             .verifyErrorMessage('Password is required');
     });
 
     it('Login with empty username and password', () => {
-        loginActions
+        loginPage
             .clickOnLoginButton()
             .verifyErrorMessage('Username and password are required');
     });
